@@ -1,0 +1,30 @@
+Analysis and Design Outline  
+
+
+The project is meant to run Dijkstra's Algorithm on a directed graph that is given through input files. It is also supposed to check if the graph has cycles and print the total list of vertices in a sorted order. To do this, we make a client file with access to Graph.cpp and others. We are going to read the city from the input line by line and add them to the graph with its proper destination and weight in the ReadFile() method. We are also going to use a HashTable to keep track of previously added cities, so there are no duplicates. If the user input is valid and they reference an existing file, the algorithm is started with a newly created Graph and Queue. The Dijkstra algorithm uses several helper methods to print the full summary and create the table. Its runtime varies a lot based on several factors like scarcity but using a normal queue it would be around O(V^2) where v is the number of vertices. HasCycle()a nd DFS help detect cycles using a recursive depth first search algorithm. PrintStart() prints the primary part of the summary including the cities, always 3 on each line and in an alphabetically sorted order. The default sorting method for vectors uses a combination of quicksort, heapsort and insertion sort and has a runtime of O(nlogn). GetStart() retrieves the starting city from the user, letting them continue with inputs until they enter a valid one or until they choose to exit. GetIndex() will return us the index position of our array of city strings. MakeArray() initializes our array with the proper values from the queue. PrintRow() prints an individual row in our Dijkstra table and notifies us if any node was made unreachable. This function is called once every loop that Dijkstra does. FindMin finds the current minimum value and helps the Dijkstra algorithm find the shortest paths. IsValidCity is used by by GetStart() and checks our current queue if it contains the named city.  
+
+Graph.cpp builds our directed cyclic or acyclic graph for us. It has a constructor in which the default value is 50 max vertices. It has a method that tells the client if the graph isFull and if it Empty(). It also has a clearMarks() function that sets all nodes to be unmarked. ClearMarks would be used after calling MarkVerte() on several vertices to mark them and has a Boolean isMarked() function to check if a vertex is marked. It also has a Destructor to deallocate memory once the graph object goes out of scope. It also has an AddVertex() and AddEdge() function to let the client design their graph. There is an int Weightis() function to return the weight of a path. There is also an IndexIs() function to get the index value in the array of vertices. Lastly, there is a GetToVertices method that is crucial to Dijkstra since it returns all the possible paths from one vertex.  
+
+
+
+
+Adjacency matrix for ginfile2.dat
+
+       V1  V2  V3  V4  V5  V6  V7
+V1      0   2   0   1   0   0   0
+V2      0   0   0   3  10   0   0
+V3      4   0   0   0   0   5   0
+V4      0   0   2   0   2   8   4
+V5      0   0   0   0   0   0   6
+V6      0   0   0   0   0   0   0
+V7      0   0   0   0   0   1   0
+
+
+
+Dijkstra Algorithm starting at V1: 
+
+ 
+
+V1 is our start, so it is default marked as true with a distance of 0 and a nonexistent previous. 
+
+The possible paths from V1 are to V2 with a weight of 2 and V4 with a weight of 1. Since V4 is the lower one, it becomes our second to be marked. From V4 we can go to V3 for 2, V5 for 2, and V7 for 4. The lowest value (including our previous value of 1) is 3, which is either V5 or V3 but V5 is picked since it appears earlier in the array. From V5 you can go to V7 but this comes with a high cost, so we go back to V4 and go to V7 from there for a cost of only 5. From V7, our only path is now V6 with a cost of 6 (5+1). We have now found the shortest path for everything and we know that since all vertices have been visited/marked. 
